@@ -591,7 +591,7 @@ def check_bottom_whitespace(
         "main content bottom whitespace <= limit",
         passed,
         (
-            f"main={main_ratio:.1%}, full={full_ratio:.1%}, limit={max_ratio:.1%}, "
+            f"main={main_ratio:.2%}, full={full_ratio:.2%}, limit={max_ratio:.2%}, "
             f"main_last_row={main_row}, full_last_row={full_row}"
         ),
     )
