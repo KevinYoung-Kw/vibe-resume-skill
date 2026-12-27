@@ -324,7 +324,15 @@ def collect_html_layout_metrics(html: Path, chrome: str) -> tuple[dict | None, s
     });
   });
 
+  // A clipped, fixed-height page can still export as one A4 sheet.
+  const header = document.querySelector('[data-template="basic-a4"] .meta');
+  const intro = document.querySelector('[data-template="basic-a4"] [data-resume-section="intro"]');
+  const contactOverflow = header && intro && visible(header) && visible(intro) ? {
+    horizontal: header.scrollWidth - header.clientWidth,
+    vertical: Math.max(0, header.getBoundingClientRect().bottom - intro.getBoundingClientRect().top)
+  } : null;
   const output = {
+    contactOverflow,
     bodyCount: bodies.length,
     bodyFontMin: bodies.length ? Math.min(...bodies.map(record => record.fontSize)) : null,
     bodyWeightMin: bodies.length ? Math.min(...bodies.map(record => record.fontWeight)) : null,
@@ -408,6 +416,14 @@ def check_html_layout(
     add_check(checks, "semantic layout metrics available", metrics is not None, evidence, required=required)
     if metrics is None:
         return
+
+    overflow = metrics.get("contactOverflow")
+    if overflow is not None:
+        add_check(checks, "basic-a4 contact details fit the header",
+                  overflow["horizontal"] <= 1 and overflow["vertical"] <= 0,
+                  f"Horizontal overflow: {overflow['horizontal']}px, "
+                  f"overlap with intro: {overflow['vertical']:.2f}px. "
+                  "If needed, use a shorter visible link label and keep the full href.")
 
     body_count = int(metrics.get("bodyCount") or 0)
     add_check(
