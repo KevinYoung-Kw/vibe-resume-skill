@@ -89,6 +89,28 @@ https://github.com/KevinYoung-Kw/vibe-resume-skill
 帮我安装这个 Skill，然后用它帮我写简历。
 ```
 
+在 Codex 中，仓库名和技能名不同。将完整目录安装到项目的 `.agents/skills/html-resume-builder/`，确认其下直接包含 `SKILL.md`、`scripts/`、`assets/` 等。重新打开项目后可以显式调用：
+
+```text
+$html-resume-builder 请用默认模板整理我的履历，先给我核对事实，确认后导出可编辑 HTML 和单页 A4 PDF。
+```
+
+从干净的源码目录执行 `python scripts/package_skill.py`（需要 PyYAML），将 `output/html-resume-builder.zip` 解压到上述 `.agents/skills/` 即可。请勿把个人资料放进打包的资源、脚本、示例或参考目录。
+
+<details>
+<summary>本地冒烟测试（仅虚构数据）</summary>
+
+准备 Python 3.10+、PyYAML、lxml、Node.js、Chrome/Chromium、Poppler 命令行工具及中文字体。在仓库根目录执行，输出目录需尚不存在：
+
+```sh
+python scripts/smoke.py output/test
+python scripts/smoke.py output/full --all --expected-font Noto
+```
+
+第二条适合安装了 Noto CJK 的 Linux 环境。默认按模板清单检查字体。可用 `--chrome` 指定浏览器路径。脚本验证 ZIP 一致性，从解压目录创建默认模板，套用两轮固定样例并检查 PDF 文字和日期。`--all` 另测 12 份原始模板。请检查各目录的截图和 `qa.json`。测试不会调用模型，也不验证聊天宿主的自动触发。
+
+</details>
+
 第三步，选择模板并提供材料。你可以上传已有简历，也可以直接发送一段经历。后续修改继续用自然语言说明即可：
 
 ```text
